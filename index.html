@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spilly Willy | The Great Hot Chocolate Spill</title>
+  <meta name="description" content="Spill a little. Smile a lot. The tale of a hot chocolate spill, rescued with marshmallows, and finished by a very good dog.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <span class="face" aria-hidden="true">:)</span>
+      <span>Spilly Willy</span>
+    </a>
+    <nav>
+      <a href="#spill">The Spill</a>
+      <a href="#rescue">The Rescue</a>
+      <a href="#dog">The Dog</a>
+      <a href="#play">Play</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Blog post #1</p>
+        <h1>The Great Hot Chocolate Spill</h1>
+        <p class="tagline">Spill a little. Smile a lot.<br>Spill boldly. Live happily.</p>
+        <a class="btn" href="#spill">Read the story</a>
+      </div>
+      <figure class="photo hero-photo">
+        <img src="images/hero.jpg" alt="Spilly Willy standing over a puddle of hot chocolate" data-caption="Spilly Willy, moments after the incident">
+        <figcaption>Spilly Willy, moments after the incident</figcaption>
+      </figure>
+    </section>
+
+    <article class="story">
+
+      <!-- CHAPTER 1 -->
+      <section id="spill" class="chapter reveal">
+        <span class="chapter-num">1</span>
+        <h2>The Spill</h2>
+        <p>It was a perfectly ordinary Tuesday. Willy had a perfectly ordinary mug of hot chocolate. Then, in one smooth and entirely unplanned motion, the mug met the floor.</p>
+        <p>Was it a tragedy? Some would say yes. Willy said, <em>"Well, that's a lot of hot chocolate."</em></p>
+        <figure class="photo">
+          <img src="images/spill.jpg" alt="A big puddle of hot chocolate spreading across the kitchen floor" data-caption="Exhibit A: the puddle">
+          <figcaption>Exhibit A: the puddle</figcaption>
+        </figure>
+        <p class="aside">Fully licensed and insured, but only for the syrup. Hot chocolate is, legally, a grey area.</p>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section id="rescue" class="chapter reveal">
+        <span class="chapter-num">2</span>
+        <h2>The Glow-Up</h2>
+        <p>Most people would grab a mop. Willy grabbed a bag of marshmallows. If you can't clean it up, you make it <strong>fabulous</strong>.</p>
+
+        <ul class="toppings">
+          <li>Mini marshmallows, scattered like confetti</li>
+          <li>A swirl of whipped cream</li>
+          <li>Rainbow sprinkles, for morale</li>
+          <li>A dusting of cinnamon</li>
+          <li>One (1) cherry, placed with great ceremony</li>
+        </ul>
+
+        <div class="photo-row">
+          <figure class="photo">
+            <img src="images/toppings.jpg" alt="Marshmallows and sprinkles being added to the puddle" data-caption="Marshmallows going on">
+            <figcaption>Marshmallows going on</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="images/masterpiece.jpg" alt="The finished puddle, decorated like a dessert" data-caption="The masterpiece">
+            <figcaption>The masterpiece</figcaption>
+          </figure>
+        </div>
+        <p>Step back. Squint. It's not a spill anymore. It's a <em>dessert installation</em>.</p>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section id="dog" class="chapter reveal">
+        <span class="chapter-num">3</span>
+        <h2>Enter: The Dog</h2>
+        <p>Willy was admiring the work when a wet nose appeared at floor level. The dog looked at the marshmallows. The dog looked at Willy. The dog made a decision.</p>
+        <figure class="photo">
+          <img src="images/dog.jpg" alt="A happy dog eating the decorated hot chocolate puddle" data-caption="Critic's review: five tail wags">
+          <figcaption>Critic's review: five tail wags</figcaption>
+        </figure>
+        <p>Slurp. Gone. Every marshmallow. Every sprinkle. Even the cherry. The floor has never been cleaner.</p>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section class="chapter moral reveal">
+        <span class="chapter-num">4</span>
+        <h2>The Moral</h2>
+        <p>Life will spill your hot chocolate. You can cry over it, or you can add marshmallows.</p>
+        <p class="big">And if a dog shows up, let it happen.</p>
+        <p class="sig">Spill boldly. Live happily.<br>&mdash; Spilly Willy</p>
+      </section>
+    </article>
+
+    <!-- PLAY -->
+    <section id="play" class="play reveal">
+      <h2>Make your own spill</h2>
+      <p>Tap a topping to put it on the puddle. Then let the dog in.</p>
+      <div class="puddle-stage" id="stage">
+        <div class="puddle" id="puddle"></div>
+        <div class="dog" id="dog" aria-hidden="true">🐶</div>
+      </div>
+      <div class="controls">
+        <button class="chip" data-topping="🍡">Marshmallow</button>
+        <button class="chip" data-topping="🍒">Cherry</button>
+        <button class="chip" data-topping="✨">Sprinkles</button>
+        <button class="chip" data-topping="🍫">Chocolate</button>
+        <button class="chip dog-btn" id="letDog">Let the dog in</button>
+        <button class="chip ghost" id="reset">Spill again</button>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Spilly Willy</strong> &middot; Spill a little. Smile a lot.</p>
+    <p class="small">Fully licensed and insured, but only for the syrup.</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <img id="lbImg" alt="">
+    <p id="lbCap"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
