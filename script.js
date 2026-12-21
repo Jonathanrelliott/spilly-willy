@@ -104,11 +104,11 @@ const layers3 = $$('.layer', $('#scene3'));
 // Each step lists the files to try, best first. A step with no image yet keeps
 // showing the previous step's photo, so the page works while you add them.
 const STEPS = [
-  { key: 'marshmallow', files: ['images/steps/1-marshmallows.jpg',  'images/toppings.jpg'],    line: 'Scattered like confetti. Floor coverage: 40%.' },
-  { key: 'cream',       files: ['images/steps/2-whipped-cream.jpg'],                          line: 'Structural integrity compromised. Looking expensive.' },
-  { key: 'sprinkles',   files: ['images/steps/3-sprinkles.jpg'],                              line: 'Deployed strictly for morale.' },
-  { key: 'cinnamon',    files: ['images/steps/4-cinnamon.jpg'],                               line: 'Honestly, Michelin star behavior.' },
-  { key: 'cherry',      files: ['images/steps/5-cherry.jpg',        'images/masterpiece.jpg'], line: 'Placed with great ceremony. Masterpiece complete.' },
+  { key: 'marshmallow', files: ['images/ingredients/marshmallows.png', 'images/toppings.jpg'],    line: 'Scattered like confetti. Floor coverage: 40%.' },
+  { key: 'cream',       files: ['images/ingredients/whipped-cream.png'],                          line: 'Structural integrity compromised. Looking expensive.' },
+  { key: 'sprinkles',   files: ['images/ingredients/sprinkles.png'],                              line: 'Deployed strictly for morale.' },
+  { key: 'cinnamon',    files: ['images/ingredients/cinnamon.png'],                               line: 'Honestly, Michelin star behavior.' },
+  { key: 'cherry',      files: ['images/ingredients/cherry.png', 'images/masterpiece.jpg'], line: 'Placed with great ceremony. Masterpiece complete.' },
 ];
 const stepLayers = [];        // stepLayers[i] = <img> for step i, or null if no photo yet
 let stepsDone = 0;
@@ -122,22 +122,19 @@ function tryLoad(src) {
   });
 }
 const stepsReady = (async () => {
-  for (let i = 0; i < STEPS.length; i++) {
-    let found = null;
-    for (const f of STEPS[i].files) {
-      if (await tryLoad(f)) { found = f; break; }
-    }
-    if (found) {
-      const img = document.createElement('img');
-      img.className = 'layer';
-      img.src = found;
-      img.alt = 'Step ' + (i + 1) + ': ' + STEPS[i].key;
-      scene2.appendChild(img);
-      stepLayers[i] = img;
-    } else {
-      stepLayers[i] = null;
-    }
-  }
+  const found = await Promise.all(STEPS.map(async step => {
+    for (const f of step.files) { if (await tryLoad(f)) return f; }
+    return null;
+  }));
+  found.forEach((f, i) => {
+    if (!f) { stepLayers[i] = null; return; }
+    const img = document.createElement('img');
+    img.className = 'layer';
+    img.src = f;
+    img.alt = 'Step ' + (i + 1) + ': ' + STEPS[i].key;
+    scene2.appendChild(img);
+    stepLayers[i] = img;
+  });
 })();
 
 // shake an element; amp = how violent (px)
