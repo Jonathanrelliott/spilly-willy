@@ -52,6 +52,7 @@ const meterCount = document.getElementById('meterCount');
 const buttons = document.querySelectorAll('.controls .chip');
 let toppings = [];
 let busy = false;
+let hasSpill = true;                 // false once the puddle has been eaten or flattened
 
 const say = msg => { statusEl.textContent = msg; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -120,6 +121,7 @@ async function stampede() {
   await wait(900);
   toppings.forEach((t, i) => setTimeout(() => t.classList.add('squish'), i * 60));
   puddle.classList.add('smeared');
+  hasSpill = false;
   await wait(2300);
   stage.classList.remove('shake');
   banner.remove();
@@ -132,6 +134,7 @@ async function stampede() {
 document.querySelectorAll('[data-topping]').forEach(btn => {
   btn.addEventListener('click', () => {
     if (busy) return;
+    if (!hasSpill) return say('There is no spill. Hit "Spill again" first.');
     addTopping(btn.dataset.topping);
     const n = toppings.length;
     if (n >= MAX) return stampede();
@@ -142,18 +145,47 @@ document.querySelectorAll('[data-topping]').forEach(btn => {
   });
 });
 
+async function disapprove(reason) {
+  dog.classList.remove('out');
+  dog.classList.add('in');
+  say('The witness approaches...');
+  await wait(1400);
+  const bub = document.createElement('div');
+  bub.className = 'bubble';
+  bub.textContent = '😒 👎';
+  stage.appendChild(bub);
+  dog.classList.add('shake');
+  say(reason);
+  await wait(2200);
+  bub.remove();
+  dog.classList.remove('shake', 'in');
+  dog.classList.add('out');
+  await wait(1400);
+  dog.classList.remove('out');
+}
+
 document.getElementById('letDog').addEventListener('click', async () => {
   if (busy) return;
   setBusy(true);
   peek.classList.remove('show');
+  if (!hasSpill) {
+    await disapprove('The witness found no spill. Complaint filed. Hit "Spill again".');
+    return setBusy(false);
+  }
+  if (toppings.length <= 2) {
+    await disapprove(toppings.length
+      ? 'The witness sniffs it and disapproves. That is not a masterpiece. Try at least 3 toppings.'
+      : 'The witness stares at a plain puddle and disapproves. Add at least 3 toppings.');
+    return setBusy(false);
+  }
   dog.classList.remove('out');
   dog.classList.add('in');
-  say(toppings.length ? 'The witness approaches...' : 'The witness finds an empty puddle and judges you.');
+  say('The witness approaches...');
   await wait(1300);
   for (const t of toppings) { t.classList.add('gone'); await wait(220); }   // one chomp at a time
   puddle.classList.add('eaten');
   await wait(900);
-  say(toppings.length ? 'Slurp. All gone. The floor has never been cleaner.' : 'Nothing to eat. Add toppings first!');
+  say('Slurp. All gone. The floor has never been cleaner.');
   const h = document.createElement('span');
   h.className = 'heart'; h.textContent = '❤️';
   h.style.left = 'calc(50% + 10px)'; h.style.bottom = '110px';
@@ -164,6 +196,7 @@ document.getElementById('letDog').addEventListener('click', async () => {
   await wait(1400);
   toppings.forEach(t => t.remove());
   toppings = [];
+  hasSpill = false;
   dog.classList.remove('out');
   updateMeter();
   setBusy(false);
@@ -171,6 +204,7 @@ document.getElementById('letDog').addEventListener('click', async () => {
 
 async function spillAgain() {
   setBusy(true, true);
+  hasSpill = true;
   toppings.forEach(t => t.remove());
   toppings = [];
   dog.classList.remove('in', 'out');

@@ -275,6 +275,15 @@ h2 { margin: 0 0 .8rem; font-size: 2.1rem; line-height: 1.1; }
 @keyframes nom { 50% { transform: scaleX(-1) translateY(10px) rotate(12deg); } }
 @keyframes trot { to { transform: scaleX(-1) translateY(-8px) rotate(-6deg); } }
 
+.dog.shake span { animation: headshake .35s 5; }
+@keyframes headshake { 25% { transform: scaleX(-1) rotate(-14deg); } 75% { transform: scaleX(-1) rotate(14deg); } }
+.bubble {
+  position: absolute; bottom: 125px; left: calc(50% - 10px); z-index: 4;
+  padding: .3rem .8rem; background: var(--white);
+  border: 3px solid var(--navy); border-radius: 16px;
+  font-size: 1.6rem; animation: pop2 .3s ease-out;
+}
+@keyframes pop2 { from { transform: scale(0); } }
 .heart { position: absolute; font-size: 1.8rem; animation: float 1.2s ease-out forwards; }
 @keyframes float { to { transform: translateY(-80px); opacity: 0; } }
 
