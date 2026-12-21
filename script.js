@@ -97,31 +97,22 @@ $('#btnStare').addEventListener('click', () => showPopup({
 // =====================================================================
 const scene2 = $('#scene2');
 const log2 = $('#log2');
+const layers2 = $$('.layer', scene2);
 const ITEMS = {
-  marshmallow: { emoji: '🍡', n: 6, size: 1.7, line: 'Scattered like confetti. Floor coverage: 40%.' },
-  cream:       { emoji: '🍦', n: 2, size: 2.4, line: 'Structural integrity compromised. Looking expensive.' },
-  sprinkles:   { emoji: '✨', n: 8, size: 1.3, line: 'Deployed strictly for morale.' },
-  cinnamon:    { emoji: '🟤', n: 10, size: .8, line: 'Honestly, Michelin star behavior.' },
-  cherry:      { emoji: '🍒', n: 1, size: 2.6, line: 'Placed with great ceremony. Masterpiece complete.' },
+  marshmallow: { line: 'Scattered like confetti. Floor coverage: 40%.' },
+  cream:       { line: 'Structural integrity compromised. Looking expensive.' },
+  sprinkles:   { line: 'Deployed strictly for morale.' },
+  cinnamon:    { line: 'Honestly, Michelin star behavior.' },
+  cherry:      { line: 'Placed with great ceremony. Masterpiece complete.' },
 };
 const deployed = new Set();
 
-function drop(item) {
-  const puddle = $('.puddle', scene2);
-  for (let i = 0; i < item.n; i++) {
-    setTimeout(() => {
-      const t = document.createElement('span');
-      t.className = 'top';
-      t.textContent = item.emoji;
-      t.style.fontSize = item.size + 'rem';
-      t.style.left = item.n === 1 ? '47%' : rand(24, 68) + '%';
-      t.style.top = item.n === 1 ? '50%' : rand(50, 68) + '%';
-      scene2.appendChild(t);
-      puddle.classList.remove('pulse'); void puddle.offsetWidth;
-      setTimeout(() => puddle.classList.add('pulse'), 500);
-    }, i * 120);
-  }
+// shake an element; amp = how violent (px)
+function rattle(el, amp) {
+  el.style.setProperty('--amp', amp + 'px');
+  el.classList.remove('rattle'); void el.offsetWidth; el.classList.add('rattle');
 }
+function showLayer(layers, i) { layers.forEach((l, k) => l.classList.toggle('show', k === i)); }
 
 $$('[data-item]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -129,40 +120,42 @@ $$('[data-item]').forEach(btn => {
     if (deployed.has(key)) return;
     deployed.add(key);
     btn.disabled = true;
-    drop(item);
+    const n = deployed.size;
+    rattle(scene2, 4 + n * 3);                     // shakes harder with every topping
+    if (n === 1) showLayer(layers2, 1);            // marshmallows go on
+    if (n === 5) setTimeout(() => showLayer(layers2, 2), 350);   // masterpiece
     const li = document.createElement('li');
     li.textContent = item.line;
     log2.appendChild(li);
-    $('#p2Fill').style.width = deployed.size / 5 * 100 + '%';
-    $('#p2Count').textContent = deployed.size + ' / 5 deployed';
+    $('#p2Fill').style.width = n / 5 * 100 + '%';
+    $('#p2Count').textContent = n + ' / 5 deployed';
     if (key === 'cherry') party();
-    if (deployed.size === 5) {
-      setTimeout(() => { $('#next2').hidden = false; $('#next2 .btn').focus(); }, 900);
-    }
+    if (n === 5) setTimeout(() => { $('#next2').hidden = false; $('#next2 .btn').focus(); }, 900);
   });
 });
 
 function party() {
-  ['🎉', '🎊', '✨', '🎉'].forEach((c, i) => setTimeout(() => {
+  ['🎉', '🎊', '✨', '🎉', '🎊'].forEach((c, i) => setTimeout(() => {
     const s = document.createElement('span');
     s.className = 'confetti';
     s.textContent = c;
-    s.style.left = rand(30, 65) + '%';
+    s.style.left = rand(25, 70) + '%';
     s.style.top = '40%';
     scene2.appendChild(s);
     setTimeout(() => s.remove(), 1400);
-  }, 700 + i * 150));
+  }, 500 + i * 150));
 }
 
 // =====================================================================
 //  PAGE 3: Enter The Dog
 // =====================================================================
 const scene3 = $('#scene3');
+const layers3 = $$('.layer', scene3);
 const dog3 = $('#dog3');
 const line3 = $('#line3');
 const btnStop = $('#btnStop');
 const STOP_LINES = [
-  'Too slow. He\'s already locked in.',
+  "Too slow. He's already locked in.",
   'Every marshmallow. Gone.',
   'Even the cherry. Honestly, the floor has never been cleaner.',
 ];
@@ -172,38 +165,26 @@ function sayLine(text) {
   line3.textContent = text;
   line3.classList.remove('pop'); void line3.offsetWidth; line3.classList.add('pop');
 }
-
-function setupDogScene() {
-  // copy whatever was built on page 2 into the dog's scene (only once)
-  if (scene3.dataset.ready) return;
-  scene3.dataset.ready = '1';
-  $$('.top', scene2).forEach(t => {
-    const c = t.cloneNode(true);
-    c.classList.add('static');
-    scene3.appendChild(c);
-  });
-}
+function setupDogScene() {}   // scene 3 uses its own photos now
 
 btnStop.addEventListener('click', async () => {
   if (dogBusy || stops >= 3) return;
   dogBusy = true; btnStop.disabled = true;
   stops++;
   sayLine(STOP_LINES[stops - 1]);
-  const tops = $$('.top', scene3);
 
   if (stops === 1) {
     dog3.classList.add('in');
     await wait(1300);
   } else if (stops === 2) {
     dog3.classList.add('chomp');
-    const first = tops.filter(t => '🍡🍦'.includes(t.textContent));
-    for (const t of first) { t.classList.add('gone'); await wait(200); }
-    dog3.classList.remove('chomp');
-  } else {
-    dog3.classList.add('chomp');
-    for (const t of tops.filter(t => !t.classList.contains('gone'))) { t.classList.add('gone'); await wait(120); }
-    $('.puddle', scene3).classList.add('eaten');
+    rattle(scene3, 10);
+    await wait(300);
+    showLayer(layers3, 1);                         // dog.jpg: the feast begins
+    dog3.classList.add('gone');                    // the real dog takes over
     await wait(900);
+  } else {
+    rattle(scene3, 18);
     dog3.classList.remove('chomp');
     dog3.classList.add('happy');
     const h = document.createElement('span');
@@ -211,6 +192,7 @@ btnStop.addEventListener('click', async () => {
     h.style.left = 'calc(50% + 10px)'; h.style.top = '45%';
     scene3.appendChild(h);
     setTimeout(() => h.remove(), 1400);
+    await wait(700);
     btnStop.hidden = true;
     $('#next3').hidden = false;
     $('#next3 .btn').focus();

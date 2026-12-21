@@ -411,3 +411,23 @@ h3 { margin: 0 0 .6rem; font-size: 1.3rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01s !important; transition-duration: .01s !important; }
 }
+
+/* ---------- Photo scenes (Gemini images) ---------- */
+.photo-scene { height: auto; aspect-ratio: 4 / 3; background: var(--yellow-light); }
+.photo-scene .layer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0; transition: opacity .6s;
+}
+.photo-scene .layer.show { opacity: 1; }
+.photo-scene .dog { bottom: 8%; font-size: clamp(3rem, 10vw, 5.5rem); z-index: 2; }
+.photo-scene.rattle { animation: rattle .5s; }
+@keyframes rattle {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  15% { transform: translate(calc(var(--amp) * -1), calc(var(--amp) * .6)) rotate(calc(var(--amp) * -.25deg)); }
+  30% { transform: translate(var(--amp), calc(var(--amp) * -.6)) rotate(calc(var(--amp) * .25deg)); }
+  45% { transform: translate(calc(var(--amp) * -1), calc(var(--amp) * -.4)) rotate(calc(var(--amp) * -.2deg)); }
+  60% { transform: translate(var(--amp), calc(var(--amp) * .5)) rotate(calc(var(--amp) * .2deg)); }
+  80% { transform: translate(calc(var(--amp) * -.5), 0); }
+}
+.caption { margin: -.3rem 0 1rem; text-align: center; font-weight: 600; font-size: .95rem; }
+.dog.gone { opacity: 0; transition: opacity .5s; }
