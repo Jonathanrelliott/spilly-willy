@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="images/logo-clean.png">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -64,6 +64,7 @@
       <h1 id="p2h">The Glow-Up</h1>
       <h2 class="exhibit">Emergency Escalation Protocol</h2>
       <p>If you can't clean it up, make it a dessert installation. Click each item to deploy it onto the crime scene:</p>
+      <p class="hint">Deploy in order. Each step unlocks the next.</p>
 
       <div class="scene photo-scene" id="scene2">
         <img class="layer show" src="images/spill.jpg" alt="The plain puddle">
@@ -76,11 +77,11 @@
       </div>
 
       <div class="deploy">
-        <button type="button" class="chip" data-item="marshmallow">+ Mini Marshmallows</button>
-        <button type="button" class="chip" data-item="cream">+ Whipped Cream</button>
-        <button type="button" class="chip" data-item="sprinkles">+ Rainbow Sprinkles</button>
-        <button type="button" class="chip" data-item="cinnamon">+ Dusting of Cinnamon</button>
-        <button type="button" class="chip" data-item="cherry">+ One (1) Cherry</button>
+        <button type="button" class="chip" data-item="marshmallow" disabled>+ Mini Marshmallows</button>
+        <button type="button" class="chip" data-item="cream" disabled>+ Whipped Cream</button>
+        <button type="button" class="chip" data-item="sprinkles" disabled>+ Rainbow Sprinkles</button>
+        <button type="button" class="chip" data-item="cinnamon" disabled>+ Dusting of Cinnamon</button>
+        <button type="button" class="chip" data-item="cherry" disabled>+ One (1) Cherry</button>
       </div>
 
       <ul class="status-log" id="log2" aria-live="polite"></ul>
@@ -98,8 +99,7 @@
       <p>Willy was admiring the work when a wet nose appeared at floor level. The dog looked at the marshmallows. The dog looked at Willy. The dog made a decision.</p>
 
       <div class="scene photo-scene" id="scene3">
-        <img class="layer show" src="images/spill.jpg" alt="The finished dessert installation">
-        <div class="sprites" id="sprites3"></div>
+        <img class="layer show" id="finalLayer" src="images/masterpiece.jpg" alt="The finished dessert installation">
         <img class="layer" src="images/dog.jpg" alt="The dog eating the decorated hot chocolate puddle">
         <div class="dog" id="dog3" aria-hidden="true"><span>&#128021;</span></div>
       </div>
@@ -230,6 +230,6 @@
     <p id="lbCap"></p>
   </div>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

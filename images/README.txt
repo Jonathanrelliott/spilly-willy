@@ -1,18 +1,19 @@
-Photos used by the site (replace any file with a new version using the same name):
+Photos used by the site. Replace any file with a new version using the same name.
 
-  spill.jpg        - the plain puddle (page 1, and the base of pages 2 and 3)
+  spill.jpg        - the plain puddle (page 1, and the starting photo on page 2)
   dog.jpg          - the dog eating the puddle (page 3)
-  hero.jpg, toppings.jpg, masterpiece.jpg - extra photos (not used by the interactive version)
   logo-clean.png   - logo shown in the header and footer
 
-INGREDIENT IMAGES (page 2): put one image per ingredient in images/ingredients/
-They are dropped onto the spill photo one by one when you click each button.
-Best as a PNG with a transparent background, roughly square, about 300-600px wide.
+PAGE 2 (The Glow-Up): one photo per step, in this order. The buttons unlock one at a time
+and each click swaps the picture to the next version:
 
-  images/ingredients/marshmallows.png    - ONE marshmallow (the page drops about 9 of them)
-  images/ingredients/whipped-cream.png   - ONE whipped cream swirl (dropped in the middle)
-  images/ingredients/sprinkles.png       - a small pinch of sprinkles (dropped about 10 times)
-  images/ingredients/cinnamon.png        - a tiny cinnamon dusting/pile (dropped about 10 times)
-  images/ingredients/cherry.png          - ONE cherry (goes on top)
+  spill.jpg (start)
+  -> images/steps/1-marshmallows.jpg
+  -> images/steps/2-whipped-cream.jpg
+  -> images/steps/3-sprinkles.jpg
+  -> images/steps/4-cinnamon.jpg
+  -> images/steps/5-cherry.jpg   (the finished one)
 
-Until a file exists, an emoji is used instead, so nothing breaks.
+Use the same framing/size for all of them (4:3 works best) so the swap looks smooth.
+A step with no file yet keeps showing the previous step's photo.
+Until you add your own: step 1 falls back to toppings.jpg and step 5 to masterpiece.jpg.
