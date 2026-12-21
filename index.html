@@ -3,147 +3,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spilly Willy | Incident Report #0001</title>
-  <meta name="description" content="Spill a little. Smile a lot. The tale of a hot chocolate spill, rescued with marshmallows, and finished by a very good dog.">
+  <title>Spilly Willy | Incident Report #SW-001</title>
+  <meta name="description" content="An interactive incident report. Spill a little. Smile a lot. Case file #SW-001: the Great Hot Chocolate Spill.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="images/logo-clean.png">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
   <header class="site-header">
-    <a class="brand" href="#top">
+    <a class="brand" href="#top" id="brandLink">
       <img class="logo" src="images/logo-clean.png" alt="Spilly Willy logo" width="45" height="42">
       <span>Spilly Willy</span>
     </a>
-    <nav>
-      <a href="#spill">The Incident</a>
-      <a href="#rescue">The Cover-Up</a>
-      <a href="#dog">The Witness</a>
-      <a href="#play">Reconstruction</a>
-    </nav>
+    <p class="case-no">Case File #SW-001</p>
   </header>
 
   <main id="top">
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-text">
-        <p class="eyebrow">Case file: classified (not really)</p>
-        <h1>Incident Report #0001</h1>
-        <p class="subtitle">The Great Hot Chocolate Spill</p>
-        <p class="tagline">Spill a little. Smile a lot.<br>Spill boldly. Live happily.</p>
-        <a class="btn" href="#spill">Open the case file</a>
-      </div>
-      <figure class="photo hero-photo">
-        <img src="images/hero.jpg" alt="Spilly Willy standing over a puddle of hot chocolate" data-caption="Spilly Willy realizing the &quot;W&quot; on his hat does not stand for &quot;Wins&quot; today">
-        <figcaption>Spilly Willy realizing the "W" on his hat does not stand for "Wins" today.</figcaption>
+    <!-- Progress tabs: pages unlock as you go -->
+    <nav class="tabs" id="tabs" aria-label="Case file pages">
+      <button type="button" class="tab" data-go="0">1<span> The Spill</span></button>
+      <button type="button" class="tab" data-go="1">2<span> The Glow-Up</span></button>
+      <button type="button" class="tab" data-go="2">3<span> Enter The Dog</span></button>
+      <button type="button" class="tab" data-go="3">4<span> The Verdict</span></button>
+      <button type="button" class="tab" data-go="4">5<span> Reviews</span></button>
+    </nav>
+
+    <!-- ============ PAGE 1 ============ -->
+    <section class="page case-page" data-page="0" aria-labelledby="p1h">
+      <p class="eyebrow">Page 1 of 4 &middot; Incident #SW-001</p>
+      <h1 id="p1h">The Spill</h1>
+      <h2 class="exhibit">Exhibit A: The Puddle</h2>
+
+      <figure class="photo">
+        <img src="images/spill.jpg" alt="A puddle of hot chocolate on the kitchen floor" data-caption="Exhibit A: The Puddle">
+        <figcaption>Exhibit A: The Puddle</figcaption>
       </figure>
+
+      <p>It was a perfectly ordinary Tuesday. Willy had a perfectly ordinary mug of hot chocolate. Then, in one smooth and entirely unplanned motion, Gravity went 1&ndash;0.</p>
+
+      <div class="scoreboard" aria-label="Score: Gravity 1, Willy 0">
+        <span>Gravity <b id="scoreG">1</b></span>
+        <span class="dash">&ndash;</span>
+        <span><b id="scoreW">0</b> Willy</span>
+      </div>
+
+      <div class="choices">
+        <h3>What is your next move?</h3>
+        <button type="button" class="choice" id="btnMop"><i>A</i> Grab a Mop</button>
+        <button type="button" class="choice" id="btnStare"><i>B</i> Stare at it and realize the "W" on your hat does not stand for "Wins"</button>
+      </div>
     </section>
 
-    <article class="story">
+    <!-- ============ PAGE 2 ============ -->
+    <section class="page case-page" data-page="1" aria-labelledby="p2h" hidden>
+      <p class="eyebrow">Page 2 of 4 &middot; Incident #SW-001</p>
+      <h1 id="p2h">The Glow-Up</h1>
+      <h2 class="exhibit">Emergency Escalation Protocol</h2>
+      <p>If you can't clean it up, make it a dessert installation. Click each item to deploy it onto the crime scene:</p>
 
-      <!-- CHAPTER 1 -->
-      <section id="spill" class="chapter reveal">
-        <span class="chapter-num">1</span>
-        <h2>Something Has Happened</h2>
-        <p>It was a perfectly ordinary Tuesday. Willy had a perfectly ordinary mug of hot chocolate. Then, in one smooth and entirely unplanned motion, the mug met the floor.</p>
-        <p>Was it a tragedy? Some would say yes. Willy said, <em>"Well, that's a lot of hot chocolate."</em></p>
-        <figure class="photo">
-          <img src="images/spill.jpg" alt="A big puddle of hot chocolate spreading across the kitchen floor" data-caption="Exhibit A: the puddle">
-          <figcaption>Exhibit A: the puddle</figcaption>
-        </figure>
-        <div class="incident" role="group" aria-label="Incident report">
-          <h3>Preliminary Findings</h3>
-          <dl>
-            <dt>Gravity</dt><dd>1</dd>
-            <dt>Willy</dt><dd>0</dd>
-            <dt>Estimated damages</dt><dd>$1.47 and one (1) dignity</dd>
-            <dt>Mops used</dt><dd>0</dd>
-          </dl>
-        </div>
-        <p class="aside">Fully licensed and insured, but only for the syrup. Hot chocolate is, legally, a grey area.</p>
-      </section>
-
-      <!-- CHAPTER 2 -->
-      <section id="rescue" class="chapter reveal">
-        <span class="chapter-num">2</span>
-        <h2>The Cover-Up</h2>
-        <p>Most people would grab a mop. Willy grabbed a bag of marshmallows. If you can't clean it up, you make it <strong>fabulous</strong>.</p>
-
-        <ul class="toppings">
-          <li>Mini marshmallows, scattered like confetti</li>
-          <li>A swirl of whipped cream</li>
-          <li>Rainbow sprinkles, for morale</li>
-          <li>A dusting of cinnamon</li>
-          <li>One (1) cherry, placed with great ceremony</li>
-        </ul>
-
-        <div class="photo-row">
-          <figure class="photo">
-            <img src="images/toppings.jpg" alt="Marshmallows and sprinkles being added to the puddle" data-caption="Step 2: Making it significantly worse for whoever owns this floor">
-            <figcaption>Step 2: Making it significantly worse for whoever owns this floor.</figcaption>
-          </figure>
-          <figure class="photo">
-            <img src="images/masterpiece.jpg" alt="The finished puddle, decorated like a dessert" data-caption="The masterpiece">
-            <figcaption>The masterpiece</figcaption>
-          </figure>
-        </div>
-        <p>Step back. Squint. It's not a spill anymore. It's a <em>dessert installation</em>.</p>
-      </section>
-
-      <!-- CHAPTER 3 -->
-      <section id="dog" class="chapter reveal">
-        <span class="chapter-num">3</span>
-        <h2>The Witness Nobody Expected</h2>
-        <p>Willy was admiring the work when a wet nose appeared at floor level. The dog looked at the marshmallows. The dog looked at Willy. The dog made a decision.</p>
-        <figure class="photo">
-          <img src="images/dog.jpg" alt="A happy dog eating the decorated hot chocolate puddle" data-caption="Critic's review: five tail wags">
-          <figcaption>Critic's review: five tail wags<small class="legal">Legal note: No dogs were harmed in the making of this blog. This is a trained stunt dog eating CGI hot chocolate. Please do not report Willy.</small></figcaption>
-        </figure>
-        <p>Slurp. Gone. Every marshmallow. Every sprinkle. Even the cherry. The floor has never been cleaner.</p>
-      </section>
-
-      <!-- CHAPTER 4 -->
-      <section class="chapter moral reveal">
-        <span class="chapter-num">4</span>
-        <h2>Case Closed. Mostly.</h2>
-        <p>Life will spill your hot chocolate. You could clean it up like a functioning member of society, or you could double down until it becomes the dog's problem.</p>
-        <p class="big">And if a dog shows up, let it happen.</p>
-        <p class="sig">Spill boldly. Live happily.<br>&mdash; Spilly Willy</p>
-      </section>
-    </article>
-
-    <!-- PLAY -->
-    <section id="play" class="play reveal">
-      <h2>Reconstruct the Scene</h2>
-      <p>Tap a topping to recreate the evidence. Then call in the witness.</p>
-      <div class="meter" aria-hidden="true">
-        <span>Dog patience</span>
-        <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
-        <span id="meterCount">0 / 12 toppings</span>
+      <div class="scene" id="scene2" aria-hidden="true">
+        <div class="puddle"></div>
       </div>
-      <div class="puddle-stage" id="stage">
-        <div class="mug" id="mug" aria-hidden="true">☕</div>
-        <div class="puddle" id="puddle"></div>
-        <div class="peek" id="peek" aria-hidden="true">👀</div>
-        <div class="dog" id="gameDog" aria-hidden="true"><span>🐕</span></div>
+
+      <div class="meter">
+        <span>Dessert installation</span>
+        <div class="meter-bar"><div class="meter-fill" id="p2Fill"></div></div>
+        <span id="p2Count">0 / 5 deployed</span>
       </div>
-      <div class="controls">
-        <button class="chip" data-topping="🍡">Marshmallow</button>
-        <button class="chip" data-topping="🍒">Cherry</button>
-        <button class="chip" data-topping="✨">Sprinkles</button>
-        <button class="chip" data-topping="🍫">Chocolate</button>
-        <button class="chip dog-btn" id="letDog">Call in the witness</button>
-        <button class="chip ghost" id="reset">Spill again</button>
+
+      <div class="deploy">
+        <button type="button" class="chip" data-item="marshmallow">+ Mini Marshmallows</button>
+        <button type="button" class="chip" data-item="cream">+ Whipped Cream</button>
+        <button type="button" class="chip" data-item="sprinkles">+ Rainbow Sprinkles</button>
+        <button type="button" class="chip" data-item="cinnamon">+ Dusting of Cinnamon</button>
+        <button type="button" class="chip" data-item="cherry">+ One (1) Cherry</button>
       </div>
-      <p id="status" class="status" aria-live="polite"></p>
+
+      <ul class="status-log" id="log2" aria-live="polite"></ul>
+
+      <div class="next" id="next2" hidden>
+        <button type="button" class="btn" data-go="2">Step Back &amp; Admire &rarr;</button>
+      </div>
     </section>
 
-    <!-- REVIEWS -->
-    <section class="reviews reveal" aria-labelledby="rev-h">
+    <!-- ============ PAGE 3 ============ -->
+    <section class="page case-page" data-page="2" aria-labelledby="p3h" hidden>
+      <p class="eyebrow">Page 3 of 4 &middot; Incident #SW-001</p>
+      <h1 id="p3h">Enter The Dog</h1>
+      <h2 class="exhibit">Unlicensed Cleanup Crew</h2>
+      <p>Willy was admiring the work when a wet nose appeared at floor level. The dog looked at the marshmallows. The dog looked at Willy. The dog made a decision.</p>
+
+      <div class="scene" id="scene3" aria-hidden="true">
+        <div class="puddle"></div>
+        <div class="dog" id="dog3"><span>&#128021;</span></div>
+      </div>
+
+      <p class="line" id="line3" aria-live="polite">&nbsp;</p>
+
+      <div class="choices">
+        <button type="button" class="choice" id="btnStop"><i>!</i> Try to Stop Him</button>
+      </div>
+
+      <div class="next" id="next3" hidden>
+        <button type="button" class="btn" data-go="3">Continue to Verdict &rarr;</button>
+      </div>
+
+      <figure class="photo small">
+        <img src="images/dog.jpg" alt="The dog eating the decorated hot chocolate puddle" data-caption="Critic's review: five tail wags">
+        <figcaption>Critic's review: five tail wags</figcaption>
+      </figure>
+
+      <button type="button" class="legal-toggle" id="legalToggle" aria-expanded="false" aria-controls="legalText">View Legal Disclaimer</button>
+      <p class="legal-text" id="legalText" hidden>Legal note: No dogs were harmed in the making of this blog. This is a trained stunt dog consuming CGI hot chocolate. Please do not report Willy.</p>
+    </section>
+
+    <!-- ============ PAGE 4 ============ -->
+    <section class="page case-page" data-page="3" aria-labelledby="p4h" hidden>
+      <p class="eyebrow">Page 4 of 4 &middot; Incident #SW-001</p>
+      <h1 id="p4h">The Verdict</h1>
+      <h2 class="exhibit">Case File #SW-001 &mdash; Final Disposition</h2>
+
+      <div class="incident stampable" id="caseCard">
+        <h3>Final Disposition</h3>
+        <dl>
+          <dt>Estimated Damages</dt><dd>$1.47 and one (1) dignity</dd>
+          <dt>Mops Used</dt><dd>0</dd>
+          <dt>Floor Stickiness</dt><dd>Permanent</dd>
+        </dl>
+        <div class="stamp" id="stamp" aria-hidden="true">CLAIM DENIED</div>
+      </div>
+
+      <div class="choices">
+        <button type="button" class="choice" id="btnClaim"><i>&#128196;</i> File Insurance Claim</button>
+      </div>
+
+      <p class="aside" id="claimText" hidden><strong>CLAIM DENIED.</strong> Reminder: Spilly Willy is fully licensed and insured for SYRUP ONLY. Hot chocolate remains a legal grey area, and adding a cherry constitutes willful escalation.</p>
+
+      <div class="moral" id="moral" hidden>
+        <p class="big">Life will spill your hot chocolate. You could clean it up like a functioning member of society, or you could double down until it becomes the dog's problem.</p>
+        <button type="button" class="btn" data-go="4">Read Witness Reviews &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 5: REVIEWS ============ -->
+    <section class="page reviews" data-page="4" aria-labelledby="rev-h" hidden>
       <p class="rev-eyebrow">Sworn and unsworn</p>
       <h2 id="rev-h">Witness Statements</h2>
       <div class="review-grid">
@@ -183,6 +190,8 @@
           <span class="full" hidden data-name="Claims Adjuster (Syrup Division)" data-stars="★★☆☆☆" data-tag="Policy #SW-001">We are reviewing the incident filed this Tuesday and would like to remind the policyholder—again—that coverage strictly applies to syrup-related spills. Hot chocolate remains a legal grey area, and intentionally adding whipped cream and a cherry to an active spill scene constitutes willful escalation of a mess. Claim denied.</span>
         </button>
       </div>
+      <p class="sign-off">Spill boldly. Live happily.</p>
+      <button type="button" class="btn" id="restart">Reopen the Case (Start Over)</button>
     </section>
 
   </main>
@@ -192,6 +201,18 @@
     <p><strong>Spilly Willy</strong> &middot; Spill a little. Smile a lot.</p>
     <p class="small">Fully licensed and insured, but only for the syrup.</p>
   </footer>
+
+  <!-- Choice pop-up -->
+  <div class="popup-bg" id="popup" hidden>
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+      <div class="popup-bar"><span id="popTitle"></span></div>
+      <div class="popup-body">
+        <p class="popup-main" id="popMain"></p>
+        <p class="popup-sub" id="popSub"></p>
+        <div class="popup-actions" id="popActions"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Review pop-up -->
   <div class="lightbox review-modal" id="reviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="rmName">
@@ -211,6 +232,6 @@
     <p id="lbCap"></p>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
