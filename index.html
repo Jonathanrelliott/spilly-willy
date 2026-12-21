@@ -9,13 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="images/logo-clean.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
   <header class="site-header">
     <a class="brand" href="#top">
-      <img class="logo" src="images/logo-clean.png" alt="Spilly Willy logo">
+      <img class="logo" src="images/logo-clean.png" alt="Spilly Willy logo" width="45" height="42">
       <span>Spilly Willy</span>
     </a>
     <nav>
@@ -120,9 +120,16 @@
     <section id="play" class="play reveal">
       <h2>Reconstruct the Scene</h2>
       <p>Tap a topping to recreate the evidence. Then call in the witness.</p>
+      <div class="meter" aria-hidden="true">
+        <span>Dog patience</span>
+        <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+        <span id="meterCount">0 / 12 toppings</span>
+      </div>
       <div class="puddle-stage" id="stage">
+        <div class="mug" id="mug" aria-hidden="true">☕</div>
         <div class="puddle" id="puddle"></div>
-        <div class="dog" id="dog" aria-hidden="true">🐶</div>
+        <div class="peek" id="peek" aria-hidden="true">👀</div>
+        <div class="dog" id="gameDog" aria-hidden="true"><span>🐕</span></div>
       </div>
       <div class="controls">
         <button class="chip" data-topping="🍡">Marshmallow</button>
@@ -161,7 +168,7 @@
   </main>
 
   <footer class="site-footer">
-    <img class="footer-logo" src="images/logo-clean.png" alt="Spilly Willy logo">
+    <img class="footer-logo" src="images/logo-clean.png" alt="Spilly Willy logo" width="64" height="60">
     <p><strong>Spilly Willy</strong> &middot; Spill a little. Smile a lot.</p>
     <p class="small">Fully licensed and insured, but only for the syrup.</p>
   </footer>
@@ -173,6 +180,6 @@
     <p id="lbCap"></p>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

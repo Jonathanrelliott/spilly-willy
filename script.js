@@ -39,42 +39,152 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') lightbox.hidden = true;
 });
 
-// ---------- 4. "Make your own spill" mini game ----------
+// ---------- 4. "Reconstruct the Scene" mini game ----------
+const MAX = 12;                       // topping limit before the dogs lose patience
+const stage = document.getElementById('stage');
 const puddle = document.getElementById('puddle');
-const dog = document.getElementById('dog');
-const status = document.getElementById('status');
-let count = 0;
+const mug = document.getElementById('mug');
+const dog = document.getElementById('gameDog');
+const peek = document.getElementById('peek');
+const statusEl = document.getElementById('status');
+const meterFill = document.getElementById('meterFill');
+const meterCount = document.getElementById('meterCount');
+const buttons = document.querySelectorAll('.controls .chip');
+let toppings = [];
+let busy = false;
 
-function say(msg) { status.textContent = msg; }
+const say = msg => { statusEl.textContent = msg; };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const rand = (a, b) => a + Math.random() * (b - a);
+
+function setBusy(v, keepReset = false) {
+  busy = v;
+  buttons.forEach(b => { b.disabled = v && !(keepReset && b.id === 'reset'); });
+}
+
+function updateMeter() {
+  const n = toppings.length;
+  meterFill.style.width = Math.min(100, n / MAX * 100) + '%';
+  meterFill.className = 'meter-fill' + (n >= 10 ? ' danger' : n >= 7 ? ' warn' : '');
+  meterCount.textContent = n + ' / ' + MAX + ' toppings';
+  peek.classList.toggle('show', n >= 8 && n < MAX);
+}
+
+function addTopping(emoji) {
+  const t = document.createElement('span');
+  t.className = 'top';
+  t.textContent = emoji;
+  t.style.left = rand(24, 68) + '%';
+  t.style.top = rand(52, 68) + '%';
+  t.style.setProperty('--r', rand(-25, 25) + 'deg');
+  stage.appendChild(t);
+  // ripple where it lands
+  const sp = document.createElement('span');
+  sp.className = 'splash';
+  sp.style.left = `calc(${t.style.left} + 10px)`;
+  sp.style.top = `calc(${t.style.top} + 18px)`;
+  stage.appendChild(sp);
+  setTimeout(() => sp.remove(), 1200);
+  setTimeout(() => { puddle.classList.remove('pulse'); void puddle.offsetWidth; puddle.classList.add('pulse'); }, 550);
+  toppings.push(t);
+  updateMeter();
+}
+
+async function stampede() {
+  setBusy(true, false);
+  say('Too many toppings. The dogs have been alerted.');
+  const banner = document.createElement('div');
+  banner.className = 'banner';
+  banner.textContent = '🚨 TOO MANY TOPPINGS 🚨';
+  stage.appendChild(banner);
+  stage.classList.add('shake');
+  for (let i = 0; i < 5; i++) {
+    const d = document.createElement('div');
+    d.className = 'stampede-dog';
+    d.style.bottom = (10 + (i % 3) * 38) + 'px';
+    d.style.animationDelay = (i * 0.25) + 's';
+    d.innerHTML = '<span>🐕</span>';
+    stage.appendChild(d);
+    setTimeout(() => d.remove(), 3200);
+    for (let k = 0; k < 4; k++) {          // dust trail
+      setTimeout(() => {
+        const du = document.createElement('span');
+        du.className = 'dust'; du.textContent = '💨';
+        du.style.left = (d.offsetLeft + 60) + 'px';
+        du.style.bottom = (parseInt(d.style.bottom) + 10) + 'px';
+        stage.appendChild(du);
+        setTimeout(() => du.remove(), 1000);
+      }, i * 250 + k * 380);
+    }
+  }
+  await wait(900);
+  toppings.forEach((t, i) => setTimeout(() => t.classList.add('squish'), i * 60));
+  puddle.classList.add('smeared');
+  await wait(2300);
+  stage.classList.remove('shake');
+  banner.remove();
+  peek.classList.remove('show');
+  say('Everything is flattened. Hit "Spill again" to start over.');
+  setBusy(false);
+  buttons.forEach(b => { b.disabled = b.id !== 'reset'; });
+}
 
 document.querySelectorAll('[data-topping]').forEach(btn => {
   btn.addEventListener('click', () => {
-    const t = document.createElement('span');
-    t.className = 'top';
-    t.textContent = btn.dataset.topping;
-    t.style.left = Math.random() * 85 + '%';
-    t.style.top = Math.random() * 65 + '%';
-    puddle.appendChild(t);
-    count++;
-    if (count < 3) say('Not bad. Keep going.');
-    else if (count < 8) say('Now it looks fancy.');
-    else say('A true masterpiece. The dog is getting suspicious.');
+    if (busy) return;
+    addTopping(btn.dataset.topping);
+    const n = toppings.length;
+    if (n >= MAX) return stampede();
+    if (n < 3) say('Not bad. Keep going.');
+    else if (n < 7) say('Now it looks fancy.');
+    else if (n < 10) say('Something is watching from the doorway...');
+    else say('Dogs are gathering. This is your last warning.');
   });
 });
 
-document.getElementById('letDog').addEventListener('click', () => {
+document.getElementById('letDog').addEventListener('click', async () => {
+  if (busy) return;
+  setBusy(true);
+  peek.classList.remove('show');
+  dog.classList.remove('out');
   dog.classList.add('in');
-  say(count ? 'The dog approves.' : 'The dog finds an empty puddle and judges you.');
-  setTimeout(() => {
-    puddle.classList.add('gone');
-    say(count ? 'Slurp. All gone. Spill boldly!' : 'Nothing to eat. Add some toppings first!');
-  }, 1500);
+  say(toppings.length ? 'The witness approaches...' : 'The witness finds an empty puddle and judges you.');
+  await wait(1300);
+  for (const t of toppings) { t.classList.add('gone'); await wait(220); }   // one chomp at a time
+  puddle.classList.add('eaten');
+  await wait(900);
+  say(toppings.length ? 'Slurp. All gone. The floor has never been cleaner.' : 'Nothing to eat. Add toppings first!');
+  const h = document.createElement('span');
+  h.className = 'heart'; h.textContent = '❤️';
+  h.style.left = 'calc(50% + 10px)'; h.style.bottom = '110px';
+  stage.appendChild(h);
+  setTimeout(() => h.remove(), 1300);
+  dog.classList.remove('in');
+  dog.classList.add('out');
+  await wait(1400);
+  toppings.forEach(t => t.remove());
+  toppings = [];
+  dog.classList.remove('out');
+  updateMeter();
+  setBusy(false);
 });
 
-document.getElementById('reset').addEventListener('click', () => {
-  puddle.innerHTML = '';
-  puddle.classList.remove('gone');
-  dog.classList.remove('in');
-  count = 0;
+async function spillAgain() {
+  setBusy(true, true);
+  toppings.forEach(t => t.remove());
+  toppings = [];
+  dog.classList.remove('in', 'out');
+  puddle.className = 'puddle';
+  peek.classList.remove('show');
+  updateMeter();
   say('Oops. Another spill. Perfect.');
-});
+  mug.classList.remove('pour'); void mug.offsetWidth; mug.classList.add('pour');
+  puddle.style.opacity = 0;
+  await wait(500);
+  puddle.style.opacity = '';
+  puddle.classList.add('grow');
+  await wait(1100);
+  puddle.classList.remove('grow');
+  setBusy(false);
+}
+document.getElementById('reset').addEventListener('click', spillAgain);
