@@ -237,6 +237,40 @@ h2 { margin: 0 0 .8rem; font-size: 2.1rem; line-height: 1.1; }
 .ghost { background: transparent; }
 .status { min-height: 1.6em; margin-top: 1rem; font-weight: 600; }
 
+/* ---------- Incident report ---------- */
+.incident {
+  margin: 1.2rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--white);
+  border: 3px dashed var(--navy);
+  border-radius: 12px;
+  font-family: "Courier New", monospace;
+}
+.incident h3 { margin: 0 0 .5rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: .05em; color: var(--red); }
+.incident dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; margin: 0; font-size: 1rem; }
+.incident dt { font-weight: 700; }
+.incident dt::after { content: ":"; }
+.incident dd { margin: 0; }
+
+.legal { display: block; margin-top: .3rem; font-size: .7rem; font-weight: 400; opacity: .7; line-height: 1.3; }
+
+/* ---------- Reviews ---------- */
+.reviews { max-width: 1000px; margin: 0 auto 3rem; padding: 0 1.5rem; text-align: center; }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+.review {
+  margin: 0; padding: 1.2rem;
+  background: var(--white);
+  border: 4px solid var(--navy);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.review:nth-child(odd) { transform: rotate(-1deg); }
+.review:nth-child(even) { transform: rotate(1deg); }
+.stars { color: var(--red); font-size: 1.4rem; letter-spacing: .1em; }
+.review p { margin: .4rem 0; font-weight: 500; }
+.review cite { font-weight: 700; font-style: normal; }
+.review cite::before { content: "— "; }
+
 /* ---------- Footer ---------- */
 .site-footer {
   padding: 2rem 1.5rem;
