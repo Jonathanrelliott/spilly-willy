@@ -97,7 +97,6 @@ $('#btnStare').addEventListener('click', () => showPopup({
 // =====================================================================
 const scene2 = $('#scene2');
 const log2 = $('#log2');
-const layers3 = $$('.layer', $('#scene3'));
 
 // The photo after each step. The order is fixed:
 //   spill -> marshmallows -> whipped cream -> sprinkles -> cinnamon -> cherry
@@ -219,26 +218,67 @@ function setupDogScene() {
   if (last) $('#finalLayer').src = last.src;
 }
 
+// The dog's three photos, one per line. Missing ones fall back gracefully:
+//   looking -> (no photo) the cartoon dog runs in over the dessert photo
+//   eating  -> images/dog.jpg
+//   done    -> (no photo) stays on the eating photo
+const DOG_STEPS = [
+  { files: ['images/dog/1-looking.jpg'] },
+  { files: ['images/dog/2-eating.jpg', 'images/dog.jpg'] },
+  { files: ['images/dog/3-done.jpg'] },
+];
+const dogLayers = [];                      // <img> per step, or null
+const dogReady = (async () => {
+  const found = await Promise.all(DOG_STEPS.map(async st => {
+    for (const f of st.files) { if (await tryLoad(f)) return f; }
+    return null;
+  }));
+  found.forEach((f, i) => {
+    if (!f) { dogLayers[i] = null; return; }
+    const img = document.createElement('img');
+    img.className = 'layer';
+    img.src = f;
+    img.alt = ['The dog looking at the dessert', 'The dog eating the dessert', 'The dog, finished: the floor is clean'][i];
+    scene3.insertBefore(img, dog3);
+    dogLayers[i] = img;
+  });
+})();
+
+function showDog(i) {                      // show dog photo i (or keep the previous one)
+  const img = dogLayers[i];
+  if (!img) return false;
+  $$('.layer', scene3).forEach(l => l.classList.toggle('show', l === img));
+  return true;
+}
+
 // No stopping him: sit back and watch the whole thing play out.
 btnStop.addEventListener('click', async () => {
   if (watching) return;
   watching = true;
   btnStop.hidden = true;
+  await dogReady;
 
-  sayLine(STOP_LINES[0]);                  // the dog runs in
-  dog3.classList.add('in');
+  // 1. the dog notices the dessert
+  sayLine(STOP_LINES[0]);
+  if (showDog(0)) {
+    rattle(scene3, 6);
+  } else {
+    dog3.classList.add('in');              // no photo yet: cartoon dog runs in
+  }
   await wait(2800);
 
-  sayLine(STOP_LINES[1]);                  // the feast begins
-  dog3.classList.add('chomp');
+  // 2. the feast begins
+  sayLine(STOP_LINES[1]);
   rattle(scene3, 10);
   await wait(300);
-  showLayer(layers3, 1);                   // dog.jpg
+  showDog(1);
   dog3.classList.add('gone');
   await wait(2800);
 
-  sayLine(STOP_LINES[2]);                  // even the cherry
+  // 3. nothing left
+  sayLine(STOP_LINES[2]);
   rattle(scene3, 18);
+  showDog(2);
   const h = document.createElement('span');
   h.className = 'confetti'; h.textContent = '❤️';
   h.style.left = '50%'; h.style.top = '45%';
