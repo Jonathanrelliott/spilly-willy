@@ -78,8 +78,8 @@ function showPopup({ title, main, sub = '', error = false, actions }) {
 //  PAGE 1: The Spill
 // =====================================================================
 $('#btnMop').addEventListener('click', () => showPopup({
-  title: 'Error 404',
-  main: 'Error 404: Mop Not Found.',
+  title: 'Warning',
+  main: 'Mop Not Found.',
   sub: "(It's been sitting in the closet for three years and you're not about to ruin its streak now. Try again.)",
   error: true,
   actions: [{ label: 'Try again' }],
@@ -97,13 +97,16 @@ $('#btnStare').addEventListener('click', () => showPopup({
 // =====================================================================
 const scene2 = $('#scene2');
 const log2 = $('#log2');
-const layers2 = $$('.layer', scene2);
+
+// One image per ingredient (images/ingredients/<file>). If a file isn't there
+// yet, the emoji is used instead, so the page always works.
+//   n = how many copies get dropped, w = width as % of the photo
 const ITEMS = {
-  marshmallow: { line: 'Scattered like confetti. Floor coverage: 40%.' },
-  cream:       { line: 'Structural integrity compromised. Looking expensive.' },
-  sprinkles:   { line: 'Deployed strictly for morale.' },
-  cinnamon:    { line: 'Honestly, Michelin star behavior.' },
-  cherry:      { line: 'Placed with great ceremony. Masterpiece complete.' },
+  marshmallow: { img: 'marshmallows.png',  emoji: '🍡', n: 9,  w: 7,  line: 'Scattered like confetti. Floor coverage: 40%.' },
+  cream:       { img: 'whipped-cream.png', emoji: '🍦', n: 1,  w: 20, line: 'Structural integrity compromised. Looking expensive.' },
+  sprinkles:   { img: 'sprinkles.png',     emoji: '✨', n: 10, w: 5,  line: 'Deployed strictly for morale.' },
+  cinnamon:    { img: 'cinnamon.png',      emoji: '🟤', n: 10, w: 3,  line: 'Honestly, Michelin star behavior.' },
+  cherry:      { img: 'cherry.png',        emoji: '🍒', n: 1,  w: 9,  line: 'Placed with great ceremony. Masterpiece complete.' },
 };
 const deployed = new Set();
 
@@ -113,6 +116,34 @@ function rattle(el, amp) {
   el.classList.remove('rattle'); void el.offsetWidth; el.classList.add('rattle');
 }
 function showLayer(layers, i) { layers.forEach((l, k) => l.classList.toggle('show', k === i)); }
+const layers3 = $$('.layer', $('#scene3'));
+
+function makeSprite(item, x, y, delay) {
+  const img = document.createElement('img');
+  img.className = 'sprite';
+  img.alt = '';
+  img.src = 'images/ingredients/' + item.img;
+  img.style.cssText = `--w:${item.w}; --r:${rand(-30, 30)}deg; --d:${delay}s; left:${x}%; top:${y}%`;
+  img.addEventListener('error', () => {                    // no image yet: use the emoji
+    const e = document.createElement('span');
+    e.className = img.className;
+    e.style.cssText = img.style.cssText;
+    e.textContent = item.emoji;
+    img.replaceWith(e);
+  });
+  return img;
+}
+
+function deploy(key) {
+  const item = ITEMS[key];
+  const single = item.n === 1;
+  for (let i = 0; i < item.n; i++) {
+    // keep everything on the puddle; the cream and cherry sit in the middle
+    const x = key === 'cream' ? 46 : key === 'cherry' ? 47 : rand(28, 62);
+    const y = key === 'cream' ? 58 : key === 'cherry' ? 49 : rand(44, 72);
+    scene2.appendChild(makeSprite(item, x, y, single ? 0 : i * 0.1));
+  }
+}
 
 $$('[data-item]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -121,16 +152,15 @@ $$('[data-item]').forEach(btn => {
     deployed.add(key);
     btn.disabled = true;
     const n = deployed.size;
-    rattle(scene2, 4 + n * 3);                     // shakes harder with every topping
-    if (n === 1) showLayer(layers2, 1);            // marshmallows go on
-    if (n === 5) setTimeout(() => showLayer(layers2, 2), 350);   // masterpiece
+    deploy(key);
+    setTimeout(() => rattle(scene2, 4 + n * 3), 450);   // shake when it lands, harder each time
     const li = document.createElement('li');
     li.textContent = item.line;
     log2.appendChild(li);
     $('#p2Fill').style.width = n / 5 * 100 + '%';
     $('#p2Count').textContent = n + ' / 5 deployed';
     if (key === 'cherry') party();
-    if (n === 5) setTimeout(() => { $('#next2').hidden = false; $('#next2 .btn').focus(); }, 900);
+    if (n === 5) setTimeout(() => { $('#next2').hidden = false; $('#next2 .btn').focus(); }, 1400);
   });
 });
 
@@ -143,14 +173,14 @@ function party() {
     s.style.top = '40%';
     scene2.appendChild(s);
     setTimeout(() => s.remove(), 1400);
-  }, 500 + i * 150));
+  }, 900 + i * 150));
 }
 
 // =====================================================================
 //  PAGE 3: Enter The Dog
 // =====================================================================
 const scene3 = $('#scene3');
-const layers3 = $$('.layer', scene3);
+const sprites3 = $('#sprites3');
 const dog3 = $('#dog3');
 const line3 = $('#line3');
 const btnStop = $('#btnStop');
@@ -165,7 +195,17 @@ function sayLine(text) {
   line3.textContent = text;
   line3.classList.remove('pop'); void line3.offsetWidth; line3.classList.add('pop');
 }
-function setupDogScene() {}   // scene 3 uses its own photos now
+
+// Carry the dessert you built on page 2 over to the dog's scene (once).
+function setupDogScene() {
+  if (sprites3.dataset.ready) return;
+  sprites3.dataset.ready = '1';
+  $$('.sprite', scene2).forEach(sp => {
+    const c = sp.cloneNode(true);
+    c.classList.add('static');
+    sprites3.appendChild(c);
+  });
+}
 
 // No stopping him: sit back and watch the whole thing play out.
 btnStop.addEventListener('click', async () => {
@@ -181,6 +221,7 @@ btnStop.addEventListener('click', async () => {
   dog3.classList.add('chomp');
   rattle(scene3, 10);
   await wait(300);
+  sprites3.classList.add('fade');
   showLayer(layers3, 1);
   dog3.classList.add('gone');
   await wait(2800);
