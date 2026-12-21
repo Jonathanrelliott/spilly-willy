@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="images/logo-clean.png">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -147,21 +147,41 @@
       <p class="rev-eyebrow">Sworn and unsworn</p>
       <h2 id="rev-h">Witness Statements</h2>
       <div class="review-grid">
-        <blockquote class="review">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <p>"10/10. Best linoleum in town. Would lick again."</p>
-          <cite>The Dog</cite>
-        </blockquote>
-        <blockquote class="review">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <p>"Light work."</p>
-          <cite>Gravity</cite>
-        </blockquote>
-        <blockquote class="review">
-          <div class="stars" aria-label="1 out of 5 stars">★☆☆☆☆</div>
-          <p>"Why is the kitchen floor still sticky?"</p>
-          <cite>Mom</cite>
-        </blockquote>
+        <button type="button" class="review" aria-haspopup="dialog">
+          <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <span class="rq">"10/10. Best linoleum in town. Would lick again."</span>
+          <span class="who">The Dog</span>
+          <span class="more">Tap to read the full review</span>
+          <span class="full" hidden data-name="The Dog" data-stars="★★★★★" data-tag="Verified Floor Licker">I walked into the kitchen expecting maybe a stray crumb, tops. Instead, I was greeted with a full-service, floor-level tasting menu. The hot chocolate base had a bold, room-temperature viscosity, and the chef spared no expense on the toppings—mini marshmallows, whipped cream, rainbow sprinkles, a subtle dusting of cinnamon, and a single cherry that really tied the linoleum together. Zero wait time, no bowl getting in the way, and the chef didn't even try to stop me. Easily the best dining experience I've had in this house. 10/10, will hover near Willy every time he holds a beverage.</span>
+        </button>
+        <button type="button" class="review" aria-haspopup="dialog">
+          <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <span class="rq">"Light work."</span>
+          <span class="who">Gravity</span>
+          <span class="more">Tap to read the full review</span>
+          <span class="full" hidden data-name="Gravity" data-stars="★★★★★" data-tag="13.8 Billion Reviews">Honestly, I barely even had to clock in for this one. Just a routine Tuesday pull—9.8 m/s², nothing fancy—and the mug went straight down in one smooth motion. Didn't even shatter the ceramic, which I'm a little bummed about, but the splash radius more than made up for it. Always a pleasure working with Willy. See you next time you carry a full glass of anything.</span>
+        </button>
+        <button type="button" class="review" aria-haspopup="dialog">
+          <span class="stars" aria-label="1 out of 5 stars">★☆☆☆☆</span>
+          <span class="rq">"Why is the kitchen floor still sticky?"</span>
+          <span class="who">Mom</span>
+          <span class="more">Tap to read the full review</span>
+          <span class="full" hidden data-name="Mom" data-stars="★☆☆☆☆" data-tag="Homeowner / Unwilling Patron">I left the kitchen for five minutes. Five. When I came back, there was an open bag of marshmallows, a can of whipped cream, and rainbow sprinkles on the floor, and my kid was staging a photoshoot like he was shooting for Food &amp; Wine. He claims the dog 'cleaned it up,' which is a bold thing to say when my socks are currently glued to the tile. Would give zero stars if I could.</span>
+        </button>
+        <button type="button" class="review" aria-haspopup="dialog">
+          <span class="stars" aria-label="1 out of 5 stars">★☆☆☆☆</span>
+          <span class="rq">"Completely unprofessional management."</span>
+          <span class="who">The Mop</span>
+          <span class="more">Tap to read the full review</span>
+          <span class="full" hidden data-name="The Mop" data-stars="★☆☆☆☆" data-tag="Closet Resident">I have been training in the utility closet for this exact moment for three years. A catastrophic kitchen spill? My time to shine. Did I get the call? No. Instead, I had to sit in the dark and listen to somebody crack open a fresh bottle of sprinkles and call in a dog to do my job. Completely unprofessional management.</span>
+        </button>
+        <button type="button" class="review" aria-haspopup="dialog">
+          <span class="stars" aria-label="2 out of 5 stars">★★☆☆☆</span>
+          <span class="rq">"Claim denied."</span>
+          <span class="who">Claims Adjuster (Syrup Division)</span>
+          <span class="more">Tap to read the full review</span>
+          <span class="full" hidden data-name="Claims Adjuster (Syrup Division)" data-stars="★★☆☆☆" data-tag="Policy #SW-001">We are reviewing the incident filed this Tuesday and would like to remind the policyholder—again—that coverage strictly applies to syrup-related spills. Hot chocolate remains a legal grey area, and intentionally adding whipped cream and a cherry to an active spill scene constitutes willful escalation of a mess. Claim denied.</span>
+        </button>
       </div>
     </section>
 
@@ -173,6 +193,17 @@
     <p class="small">Fully licensed and insured, but only for the syrup.</p>
   </footer>
 
+  <!-- Review pop-up -->
+  <div class="lightbox review-modal" id="reviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="rmName">
+    <div class="rm-card">
+      <button class="rm-close" id="rmClose" aria-label="Close">&times;</button>
+      <div class="rm-stars" id="rmStars"></div>
+      <h3 id="rmName"></h3>
+      <p class="rm-tag" id="rmTag"></p>
+      <p class="rm-text" id="rmText"></p>
+    </div>
+  </div>
+
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" hidden>
     <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
@@ -180,6 +211,6 @@
     <p id="lbCap"></p>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

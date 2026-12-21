@@ -35,8 +35,24 @@ document.addEventListener('click', e => {
     lightbox.hidden = true;
   }
 });
+const reviewModal = document.getElementById('reviewModal');
+let lastReview = null;
+document.querySelectorAll('.review').forEach(card => {
+  card.addEventListener('click', () => {
+    const f = card.querySelector('.full');
+    document.getElementById('rmStars').textContent = f.dataset.stars;
+    document.getElementById('rmName').textContent = f.dataset.name;
+    document.getElementById('rmTag').textContent = f.dataset.tag;
+    document.getElementById('rmText').textContent = '\u201C' + f.textContent + '\u201D';
+    lastReview = card;
+    reviewModal.hidden = false;
+    document.getElementById('rmClose').focus();
+  });
+});
+function closeReview() { reviewModal.hidden = true; if (lastReview) lastReview.focus(); }
+reviewModal.addEventListener('click', e => { if (e.target === reviewModal || e.target.id === 'rmClose') closeReview(); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') lightbox.hidden = true;
+  if (e.key === 'Escape') { lightbox.hidden = true; if (!reviewModal.hidden) closeReview(); }
 });
 
 // ---------- 4. "Reconstruct the Scene" mini game ----------

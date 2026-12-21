@@ -355,7 +355,7 @@ h2 { margin: 0 0 .8rem; font-size: 2.1rem; line-height: 1.1; }
 }
 .reviews h2 { font-size: clamp(2rem, 5vw, 3rem); }
 .rev-eyebrow { margin: 0 0 .3rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; font-size: .85rem; color: var(--red); }
-.review-grid { max-width: 1000px; margin: 1.5rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.review-grid { max-width: 1000px; margin: 1.5rem auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
 .review {
   margin: 0; padding: 1.6rem 1.3rem;
   background: var(--white);
@@ -365,13 +365,34 @@ h2 { margin: 0 0 .8rem; font-size: 2.1rem; line-height: 1.1; }
   box-shadow: 8px 8px 0 var(--red);
   transition: transform .2s;
 }
+.review {
+  display: block; flex: 0 1 300px; font: inherit; cursor: pointer;
+}
+.review > span { display: block; }
+.review > .full { display: none; }
 .review:nth-child(odd) { transform: rotate(-1.5deg); }
 .review:nth-child(even) { transform: rotate(1.5deg); }
-.review:hover { transform: rotate(0) scale(1.04); }
+.review:hover, .review:focus-visible { transform: rotate(0) scale(1.05); outline: none; }
 .stars { color: #f5a300; font-size: 1.9rem; letter-spacing: .08em; }
-.review p { margin: .6rem 0 .8rem; font-size: 1.3rem; font-weight: 600; line-height: 1.3; }
-.review cite { font-weight: 700; font-style: normal; color: var(--blue); }
-.review cite::before { content: "\2014  "; }
+.rq { margin: .6rem 0 .8rem; font-size: 1.3rem; font-weight: 600; line-height: 1.3; }
+.who { font-weight: 700; color: var(--blue); }
+.who::before { content: "\2014  "; }
+.more { margin-top: .8rem; font-size: .8rem; font-weight: 600; opacity: .6; }
+
+/* Review pop-up */
+.review-modal { z-index: 60; }
+.rm-card {
+  position: relative; width: min(640px, 100%); max-height: 85vh; overflow-y: auto;
+  padding: 2rem 1.8rem; background: var(--white); color: var(--navy);
+  border: 5px solid var(--yellow); border-radius: var(--radius);
+  box-shadow: 10px 10px 0 var(--red);
+  animation: pop2 .25s ease-out;
+}
+.rm-close { position: absolute; top: .4rem; right: 1rem; font-size: 2.2rem; line-height: 1; background: none; border: 0; color: var(--navy); cursor: pointer; }
+.rm-stars { color: #f5a300; font-size: 1.8rem; letter-spacing: .08em; }
+.rm-card h3 { margin: 0; font-size: 1.8rem; }
+.rm-tag { margin: .1rem 0 1rem; font-weight: 600; color: var(--blue); }
+.rm-text { margin: 0; font-size: 1.1rem; line-height: 1.7; }
 
 /* ---------- Footer ---------- */
 .site-footer {
