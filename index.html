@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="images/logo-clean.png">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -64,7 +64,7 @@
       <h1 id="p2h">The Glow-Up</h1>
       <h2 class="exhibit">Emergency Escalation Protocol</h2>
       <p>If you can't clean it up, make it a dessert installation. Click each item to deploy it onto the crime scene:</p>
-      <p class="hint">Deploy in order. Each step unlocks the next.</p>
+      <p class="hint">One button, five ingredients. Keep clicking to add the next one.</p>
 
       <div class="scene photo-scene" id="scene2">
         <img class="layer show" src="images/spill.jpg" alt="The plain puddle">
@@ -77,11 +77,7 @@
       </div>
 
       <div class="deploy">
-        <button type="button" class="chip" data-item="marshmallow" disabled>+ Mini Marshmallows</button>
-        <button type="button" class="chip" data-item="cream" disabled>+ Whipped Cream</button>
-        <button type="button" class="chip" data-item="sprinkles" disabled>+ Rainbow Sprinkles</button>
-        <button type="button" class="chip" data-item="cinnamon" disabled>+ Dusting of Cinnamon</button>
-        <button type="button" class="chip" data-item="cherry" disabled>+ One (1) Cherry</button>
+        <button type="button" class="btn deploy-btn" id="deployBtn">+ Mini Marshmallows</button>
       </div>
 
       <ul class="status-log" id="log2" aria-live="polite"></ul>
@@ -229,6 +225,6 @@
     <p id="lbCap"></p>
   </div>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>

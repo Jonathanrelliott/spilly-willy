@@ -45,7 +45,7 @@ function go(n) {
     t.setAttribute('aria-current', i === n ? 'page' : 'false');
   });
   if (n === 2) setupDogScene();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo(0, 0);
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-go]');
@@ -151,34 +151,31 @@ function showStage(step) {
   $$('.layer', scene2).forEach(l => l.classList.toggle('show', l === target));
 }
 
-// only the NEXT button is unlocked
-const chips = $$('[data-item]');
-function updateLocks() {
-  chips.forEach((b, i) => {
-    b.disabled = i !== stepsDone;
-    b.classList.toggle('done', i < stepsDone);
-    b.title = i > stepsDone ? 'Finish the previous step first' : '';
-  });
-}
-updateLocks();
+// ONE button: each click deploys the next ingredient, in order
+const LABELS = ['+ Mini Marshmallows', '+ Whipped Cream', '+ Rainbow Sprinkles', '+ Dusting of Cinnamon', '+ One (1) Cherry'];
+const deployBtn = $('#deployBtn');
 
-chips.forEach((btn, i) => {
-  btn.addEventListener('click', async () => {
-    if (i !== stepsDone) return;
-    await stepsReady;
-    const step = STEPS[i];
-    stepsDone++;
-    updateLocks();
-    rattle(scene2, 4 + stepsDone * 3);                    // shakes harder every step
-    setTimeout(() => showStage(stepsDone), 250);          // swap to the next version of the photo
-    const li = document.createElement('li');
-    li.textContent = step.line;
-    log2.appendChild(li);
-    $('#p2Fill').style.width = stepsDone / 5 * 100 + '%';
-    $('#p2Count').textContent = stepsDone + ' / 5 deployed';
-    if (step.key === 'cherry') party();
-    if (stepsDone === 5) setTimeout(() => { $('#next2').hidden = false; $('#next2 .btn').focus(); }, 1400);
-  });
+deployBtn.addEventListener('click', async () => {
+  if (stepsDone >= STEPS.length || deployBtn.dataset.busy) return;
+  deployBtn.dataset.busy = '1';
+  await stepsReady;
+  const step = STEPS[stepsDone];
+  stepsDone++;
+  rattle(scene2, 4 + stepsDone * 3);                    // shakes harder every step
+  setTimeout(() => showStage(stepsDone), 250);          // swap to the next version of the photo
+  const li = document.createElement('li');
+  li.textContent = step.line;
+  log2.appendChild(li);
+  $('#p2Fill').style.width = stepsDone / 5 * 100 + '%';
+  $('#p2Count').textContent = stepsDone + ' / 5 deployed';
+  if (step.key === 'cherry') party();
+  if (stepsDone < STEPS.length) {
+    deployBtn.textContent = LABELS[stepsDone];
+  } else {
+    deployBtn.hidden = true;
+    setTimeout(() => { $('#next2').hidden = false; $('#next2 .btn').focus(); }, 1400);
+  }
+  setTimeout(() => { delete deployBtn.dataset.busy; }, 500);
 });
 
 function party() {
