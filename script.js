@@ -159,7 +159,7 @@ const STOP_LINES = [
   'Every marshmallow. Gone.',
   'Even the cherry. Honestly, the floor has never been cleaner.',
 ];
-let stops = 0, dogBusy = false;
+let watching = false;
 
 function sayLine(text) {
   line3.textContent = text;
@@ -167,37 +167,35 @@ function sayLine(text) {
 }
 function setupDogScene() {}   // scene 3 uses its own photos now
 
+// No stopping him: sit back and watch the whole thing play out.
 btnStop.addEventListener('click', async () => {
-  if (dogBusy || stops >= 3) return;
-  dogBusy = true; btnStop.disabled = true;
-  stops++;
-  sayLine(STOP_LINES[stops - 1]);
+  if (watching) return;
+  watching = true;
+  btnStop.hidden = true;
 
-  if (stops === 1) {
-    dog3.classList.add('in');
-    await wait(1300);
-  } else if (stops === 2) {
-    dog3.classList.add('chomp');
-    rattle(scene3, 10);
-    await wait(300);
-    showLayer(layers3, 1);                         // dog.jpg: the feast begins
-    dog3.classList.add('gone');                    // the real dog takes over
-    await wait(900);
-  } else {
-    rattle(scene3, 18);
-    dog3.classList.remove('chomp');
-    dog3.classList.add('happy');
-    const h = document.createElement('span');
-    h.className = 'confetti'; h.textContent = '❤️';
-    h.style.left = 'calc(50% + 10px)'; h.style.top = '45%';
-    scene3.appendChild(h);
-    setTimeout(() => h.remove(), 1400);
-    await wait(700);
-    btnStop.hidden = true;
-    $('#next3').hidden = false;
-    $('#next3 .btn').focus();
-  }
-  dogBusy = false; btnStop.disabled = false;
+  sayLine(STOP_LINES[0]);                  // the dog runs in
+  dog3.classList.add('in');
+  await wait(2800);
+
+  sayLine(STOP_LINES[1]);                  // the feast begins
+  dog3.classList.add('chomp');
+  rattle(scene3, 10);
+  await wait(300);
+  showLayer(layers3, 1);
+  dog3.classList.add('gone');
+  await wait(2800);
+
+  sayLine(STOP_LINES[2]);                  // even the cherry
+  rattle(scene3, 18);
+  const h = document.createElement('span');
+  h.className = 'confetti'; h.textContent = '❤️';
+  h.style.left = '50%'; h.style.top = '45%';
+  scene3.appendChild(h);
+  setTimeout(() => h.remove(), 1400);
+  await wait(1800);
+
+  $('#next3').hidden = false;
+  $('#next3 .btn').focus();
 });
 
 // legal disclaimer toggle
