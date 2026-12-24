@@ -88,7 +88,7 @@ $('#btnMop').addEventListener('click', () => showPopup({
 $('#btnStare').addEventListener('click', () => showPopup({
   title: 'Case Update',
   main: 'Correct.',
-  sub: 'Acceptance is the first step.',
+  sub: 'The "W" on your hat officially stands for \'Womp Womp\'.',
   actions: [{ label: 'Proceed to Page 2 →', onClick: () => go(1) }],
 }));
 
