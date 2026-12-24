@@ -43,7 +43,7 @@ document.querySelectorAll('.review').forEach(card => {
     document.getElementById('rmStars').textContent = f.dataset.stars;
     document.getElementById('rmName').textContent = f.dataset.name;
     document.getElementById('rmTag').textContent = f.dataset.tag;
-    document.getElementById('rmText').textContent = '\u201C' + f.textContent + '\u201D';
+    document.getElementById('rmText').innerHTML = '\u201C' + f.innerHTML + '\u201D';   // keeps <strong> emphasis
     lastReview = card;
     reviewModal.hidden = false;
     document.getElementById('rmClose').focus();

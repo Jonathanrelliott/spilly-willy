@@ -433,3 +433,4 @@ h2 { margin: 0 0 .8rem; font-size: 2.1rem; line-height: 1.1; }
   .reveal { transition: none; opacity: 1; transform: none; }
   .top, .puddle, .mug, .stampede-dog, .stampede-dog span { animation-duration: .01s !important; }
 }
+.rm-text strong { font-weight: 700; }
