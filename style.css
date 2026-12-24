@@ -444,3 +444,4 @@ html, body { overflow-x: clip; max-width: 100%; }
 main { overflow-x: clip; }
 .deploy-btn { font-size: 1.15rem; padding: .8rem 2rem; }
 .deploy-btn:disabled { opacity: .6; }
+.rm-text strong { font-weight: 700; }

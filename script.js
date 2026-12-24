@@ -323,7 +323,7 @@ $$('.review').forEach(card => {
     $('#rmStars').textContent = f.dataset.stars;
     $('#rmName').textContent = f.dataset.name;
     $('#rmTag').textContent = f.dataset.tag;
-    $('#rmText').textContent = '\u201C' + f.textContent + '\u201D';
+    $('#rmText').innerHTML = '\u201C' + f.innerHTML + '\u201D';   // keeps <strong> emphasis in the review text
     lastReview = card;
     reviewModal.hidden = false;
     $('#rmClose').focus();
