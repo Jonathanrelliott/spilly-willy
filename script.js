@@ -55,11 +55,11 @@ document.addEventListener('click', e => {
 // ---------- Pop-up window ----------
 const popup = $('#popup');
 function closePopup() { popup.hidden = true; }
-function showPopup({ title, main, sub = '', error = false, actions }) {
+function showPopup({ title, main, sub = '', subHtml = '', error = false, actions }) {
   $('.popup', popup).className = 'popup' + (error ? ' error shakeit' : '');
   $('#popTitle').textContent = title;
   $('#popMain').textContent = main;
-  $('#popSub').textContent = sub;
+  if (subHtml) $('#popSub').innerHTML = subHtml; else $('#popSub').textContent = sub;
   const box = $('#popActions');
   box.innerHTML = '';
   actions.forEach(a => {
@@ -88,9 +88,46 @@ $('#btnMop').addEventListener('click', () => showPopup({
 $('#btnStare').addEventListener('click', () => showPopup({
   title: 'Case Update',
   main: 'Correct.',
-  sub: 'The "W" on your hat officially stands for \'Womp Womp\'.',
+  // "Womp Womp" is a blue, clickable word that explains itself (for anyone who hasn't heard it)
+  subHtml: 'The "W" on your hat officially stands for <span class="nw">\'<button type="button" class="womp" aria-expanded="false">Womp Womp</button>\'.</span>' +
+    '<span class="hint-tap">Not sure what that means? Tap the blue words.</span>' +
+    '<span class="womp-def" hidden>' +
+    '<b>Womp womp</b> <i>(rhymes with "romp romp")</i><br>' +
+    'It is what people say, usually in a sad little voice, when something goes wrong in a silly or disappointing way. ' +
+    'It copies the sound of a sad trombone: <i>wah, wah, waaah.</i> ' +
+    'It means "oh well, too bad."<br>' +
+    '<u>Example:</u> Willy drops his hot chocolate. Everyone says, "Womp womp."' +
+    '</span>',
   actions: [{ label: 'Proceed to Page 2 →', onClick: () => go(1) }],
 }));
+
+// "Womp Womp" explainer (click to show / hide) with a short sad-trombone sound
+function sadTrombone() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    [[233, 0, .35], [220, .4, .35], [208, .8, .35], [196, 1.2, .9]].forEach(([f, at, len]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(f, ctx.currentTime + at);
+      if (at > 1) o.frequency.linearRampToValueAtTime(f * 0.82, ctx.currentTime + at + len);   // the sad slide
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + at);
+      g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + at + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + at + len);
+      o.connect(g).connect(ctx.destination);
+      o.start(ctx.currentTime + at); o.stop(ctx.currentTime + at + len + 0.05);
+    });
+  } catch (e) { /* no audio available: that's fine */ }
+}
+$('#popSub').addEventListener('click', e => {
+  const w = e.target.closest('.womp');
+  if (!w) return;
+  const def = $('.womp-def', popup);
+  const open = def.hidden;
+  def.hidden = !open;
+  w.setAttribute('aria-expanded', String(open));
+  if (open) sadTrombone();
+});
 
 // =====================================================================
 //  PAGE 2: The Glow-Up
