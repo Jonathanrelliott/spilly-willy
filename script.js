@@ -95,7 +95,8 @@ $('#btnStare').addEventListener('click', () => showPopup({
     '<b>Womp womp</b> <i>(rhymes with "romp romp")</i><br>' +
     'It is what people say, usually in a sad little voice, when something goes wrong in a silly or disappointing way. ' +
     'It copies the sound of a sad trombone: <i>wah, wah, waaah.</i> ' +
-    'It means "oh well, too bad."<br>' +
+    'It means "oh well, too bad."' +
+    '<span class="slang"><b>In current internet slang,</b> it is used as a sarcastic, dismissive way to say "too bad, so sad" or "that\'s tough" when someone experiences a minor fail or complains about something.</span>' +
     '<u>Example:</u> Willy drops his hot chocolate. Everyone says, "Womp womp."' +
     '</span>',
   actions: [{ label: 'Proceed to Page 2 →', onClick: () => go(1) }],

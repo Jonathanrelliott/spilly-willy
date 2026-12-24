@@ -462,3 +462,6 @@ main { overflow-x: clip; }
 .popup-sub .hint-tap { display: block; margin-top: .4rem; font-size: .8rem; opacity: .65; }
 
 .nw { white-space: nowrap; }
+.womp-def .slang { display: block; margin: .6rem 0; padding-top: .5rem; border-top: 2px dashed rgba(47,111,255,.4); }
+.popup { max-height: 92vh; display: flex; flex-direction: column; }
+.popup-body { overflow-y: auto; }
